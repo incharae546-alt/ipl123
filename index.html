@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraHealth</title>
+    <!-- Quicksand Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- App Shell Container -->
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="greeting-container">
+                <h1 class="greeting">Good morning, <span class="username">Alex</span></h1>
+            </div>
+            <div class="profile-icon">
+                <img src="https://i.pravatar.cc/100?img=1" alt="Profile">
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            <!-- Home View -->
+            <section id="view-home" class="view active">
+                <div class="life-pulse-card glass-panel">
+                    <h2>Wellness Score</h2>
+                    <div class="pulse-container">
+                        <svg class="circular-progress" viewBox="0 0 100 100">
+                            <circle class="bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="progress" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <div class="score-text">85</div>
+                    </div>
+                </div>
+                
+                <button id="btn-checkin" class="glass-button primary-btn w-full">Daily Check-in</button>
+            </section>
+
+            <!-- Insights View -->
+            <section id="view-insights" class="view">
+                <h2 class="view-title">Your Trends</h2>
+                <div class="chart-container glass-panel">
+                    <canvas id="trendsChart"></canvas>
+                </div>
+                <div id="insight-alert" class="insight-alert hidden">
+                    <i class="ph ph-warning-circle"></i>
+                    <span>Insight: Your sleep is stable, but your mood is dipping.</span>
+                </div>
+            </section>
+
+            <!-- AI Companion View -->
+            <section id="view-ai" class="view">
+                <div class="chat-header">
+                    <h2 class="view-title">AI Companion</h2>
+                    <div id="sentiment-pill" class="sentiment-pill hidden">Calm</div>
+                </div>
+                <div class="chat-history" id="chat-history">
+                    <div class="message ai-message glass-panel">
+                        Hi Alex, I'm your Emotion-Aware Health Coach. How are you feeling today?
+                    </div>
+                </div>
+                
+                <div class="chat-input-area glass-panel">
+                    <input type="text" id="chat-input" placeholder="Type a message...">
+                    <button id="btn-voice-note" class="icon-button"><i class="ph ph-microphone"></i></button>
+                    <button id="btn-send-message" class="icon-button primary"><i class="ph ph-paper-plane-right"></i></button>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="view-settings" class="view">
+                <h2 class="view-title">Settings</h2>
+                <div class="settings-list glass-panel">
+                    <div class="setting-item" style="padding: 16px; display: flex; justify-content: space-between;">
+                        <span>Wearable Sync</span>
+                        <div style="width:40px; height:20px; background:#2ecc71; border-radius:10px;"></div>
+                    </div>
+                    <div class="setting-item" style="padding: 16px; display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.3);">
+                        <span>Notifications</span>
+                        <div style="width:40px; height:20px; background:#2ecc71; border-radius:10px;"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav glass-panel">
+            <button class="nav-item active" data-target="view-home">
+                <i class="ph ph-house"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-target="view-insights">
+                <i class="ph ph-chart-line-up"></i>
+                <span>Insights</span>
+            </button>
+            <button class="nav-item" data-target="view-ai">
+                <i class="ph ph-sparkle"></i>
+                <span>Companion</span>
+            </button>
+            <button class="nav-item" data-target="view-settings">
+                <i class="ph ph-gear"></i>
+                <span>Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Daily Check-in Drawer -->
+    <div id="checkin-overlay" class="drawer-overlay"></div>
+    <div id="checkin-drawer" class="bottom-drawer glass-panel">
+        <div class="drawer-handle"></div>
+        <h2 style="text-align: center;">Daily Check-in</h2>
+        
+        <div class="mood-section">
+            <label style="font-weight: 600;">How are you feeling?</label>
+            <div class="mood-slider-container">
+                <span class="mood-label left">Exhausted</span>
+                <input type="range" id="mood-slider" min="1" max="10" value="5" class="custom-slider">
+                <span class="mood-label right">Radiant</span>
+            </div>
+            <div class="current-mood-text" id="mood-text">Okay</div>
+        </div>
+
+        <div class="hidden-data">
+            <p>Syncing wearable data...</p>
+            <p>Sleep: <span id="sync-sleep">7.5</span> hrs | HR: <span id="sync-hr">68</span> bpm</p>
+        </div>
+
+        <button id="btn-save-checkin" class="glass-button primary-btn w-full mt-4">Save Entry</button>
+    </div>
+
+    <!-- Early Warning System Overlay -->
+    <div id="care-overlay" class="care-overlay hidden">
+        <div class="care-content">
+            <h1 class="care-title">You've been through a lot this week. Let's take a beat.</h1>
+            <div class="care-actions">
+                <button id="btn-breathe" class="glass-button care-btn">
+                    <i class="ph ph-wind"></i> Start Breathing Exercise
+                </button>
+                <button id="btn-soundscape" class="glass-button care-btn">
+                    <i class="ph ph-headphones"></i> Listen to Calming Soundscape
+                </button>
+                <button id="btn-helpline" class="glass-button care-btn">
+                    <i class="ph ph-phone"></i> Talk to a Human
+                </button>
+            </div>
+        </div>
+        <!-- Expanding circle animation for breathing -->
+        <div id="breathe-circle" class="breathe-circle hidden"></div>
+        <!-- Audio for soundscape -->
+        <audio id="audio-rain" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_0625c1539c.mp3?filename=soft-rain-ambient-111154.mp3" loop></audio>
+    </div>
+
+    <!-- Helplines Modal -->
+    <div id="helplines-modal" class="modal glass-panel hidden">
+        <h2>Mental Health Support</h2>
+        <ul>
+            <li><strong>Emergency:</strong> 911</li>
+            <li><strong>Crisis Text Line:</strong> Text HOME to 741741</li>
+            <li><strong>National Suicide Prevention:</strong> 988</li>
+        </ul>
+        <button id="btn-close-helplines" class="glass-button w-full mt-4" style="color: #333; background: rgba(255,255,255,0.8);">Close</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
