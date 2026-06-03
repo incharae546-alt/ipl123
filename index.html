@@ -1,174 +1,565 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AuraHealth</title>
-    <!-- Quicksand Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Connected Lifeline | Smart Blood Donation Management System</title>
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- App Shell Container -->
-    <div class="app-container">
+
+  <!-- Emergency Broadcast Alert Banner -->
+  <div id="broadcastBanner" class="broadcast-banner">
+    <div class="broadcast-content">
+      <span class="broadcast-alert-badge"><i class="fa-solid fa-triangle-exclamation"></i> Emergency O- Broadcast</span>
+      <span id="broadcastText">Critical Priority Match Initiated: City General Hospital requires O- blood. Broadcasting alerts to local donors...</span>
+    </div>
+    <button class="broadcast-close" onclick="closeBroadcast()">&times;</button>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="brand" onclick="navigateTo('landingPage')">
+      <div class="brand-icon">
+        <i class="fa-solid fa-droplet"></i>
+      </div>
+      <span>Connected Lifeline</span>
+    </div>
+    
+    <div class="nav-links">
+      <span class="nav-item active" id="nav-landingPage" onclick="navigateTo('landingPage')">Home</span>
+      <span class="nav-item" id="nav-authPage" onclick="navigateTo('authPage')">Secure Gate</span>
+      <span class="nav-item" id="nav-dashboardPage" onclick="navigateTo('dashboardPage')">Dashboard</span>
+      
+      <!-- Developer Quick Switch Indicator -->
+      <div class="role-tag-container">
+        <div class="role-indicator"></div>
+        <select id="roleSelector" onchange="switchDemoRole(this.value)" style="border: none; background: transparent; font-weight: 600; font-size: 0.8rem; color: var(--navy-light); cursor: pointer; outline: none;">
+          <option value="guest">Demo Guest Mode</option>
+          <option value="donor">Donor: Jane Doe</option>
+          <option value="recipient">Recipient: Mark Davis</option>
+          <option value="hospital">Hospital: City General</option>
+          <option value="blood_bank">Blood Bank: Red Cross</option>
+        </select>
+      </div>
+      
+      <button class="nav-btn" onclick="navigateTo('authPage')">
+        <i class="fa-solid fa-lock"></i> <span>Access Portal</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE 1: LANDING PAGE -->
+  <div id="landingPage" class="page-container active">
+    <!-- Hero Section -->
+    <header class="hero-section">
+      <div class="hero-tagline">Proactive Healthcare Infrastructure</div>
+      <h1 class="hero-title">The Connected Lifeline: <span>Engineering a Smart Blood Donation Management System</span></h1>
+      <p class="hero-subtitle">
+        Bridging the critical gap between Donors, Recipients, Blood Banks, and Hospitals. Replacing manual coordination bottlenecks with real-time, automated hardware-software synchronization.
+      </p>
+      
+      <!-- Old State vs New State Graphic Cards -->
+      <div class="comparative-grid">
+        <div class="compare-card old-state">
+          <h3 class="compare-title"><i class="fa-solid fa-ban"></i> The Old State: Reactive Healthcare</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Manual coordination, localized silos, and delayed logistics leading to preventable critical shortages.</p>
+          <ul class="compare-list">
+            <li class="compare-item"><i class="fa-solid fa-xmark"></i> <span>Relies on phone calls and physical message boards for emergency requests.</span></li>
+            <li class="compare-item"><i class="fa-solid fa-xmark"></i> <span>Decentralized, untracked regional inventory storage bins.</span></li>
+            <li class="compare-item"><i class="fa-solid fa-xmark"></i> <span>Days-long donor matching delays during emergency operations.</span></li>
+            <li class="compare-item"><i class="fa-solid fa-xmark"></i> <span>No temperature logs or serial security for storing blood bags.</span></li>
+          </ul>
+        </div>
         
-        <!-- Header -->
-        <header class="app-header">
-            <div class="greeting-container">
-                <h1 class="greeting">Good morning, <span class="username">Alex</span></h1>
-            </div>
-            <div class="profile-icon">
-                <img src="https://i.pravatar.cc/100?img=1" alt="Profile">
-            </div>
-        </header>
+        <div class="compare-card new-state">
+          <h3 class="compare-title"><i class="fa-solid fa-circle-check"></i> The New State: Proactive Infrastructure</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Unified cloud networks, hardware automated tracking, and instantaneous intelligent matching.</p>
+          <ul class="compare-list">
+            <li class="compare-item"><i class="fa-solid fa-check"></i> <span>Automated SMS/Email broadcasts dispatched in seconds to local matched donors.</span></li>
+            <li class="compare-item"><i class="fa-solid fa-check"></i> <span>Real-time dashboard reflecting live, centralized blood counts.</span></li>
+            <li class="compare-item"><i class="fa-solid fa-check"></i> <span>Smart Matching Engine pairing location, compatibility, and eligibility.</span></li>
+            <li class="compare-item"><i class="fa-solid fa-check"></i> <span>IoT telemetry monitoring bag temperature, registering bags with QR codes.</span></li>
+          </ul>
+        </div>
+      </div>
+    </header>
 
-        <!-- Main Content Area -->
-        <main class="app-main">
-            <!-- Home View -->
-            <section id="view-home" class="view active">
-                <div class="life-pulse-card glass-panel">
-                    <h2>Wellness Score</h2>
-                    <div class="pulse-container">
-                        <svg class="circular-progress" viewBox="0 0 100 100">
-                            <circle class="bg" cx="50" cy="50" r="45"></circle>
-                            <circle class="progress" cx="50" cy="50" r="45"></circle>
-                        </svg>
-                        <div class="score-text">85</div>
-                    </div>
-                </div>
-                
-                <button id="btn-checkin" class="glass-button primary-btn w-full">Daily Check-in</button>
-            </section>
-
-            <!-- Insights View -->
-            <section id="view-insights" class="view">
-                <h2 class="view-title">Your Trends</h2>
-                <div class="chart-container glass-panel">
-                    <canvas id="trendsChart"></canvas>
-                </div>
-                <div id="insight-alert" class="insight-alert hidden">
-                    <i class="ph ph-warning-circle"></i>
-                    <span>Insight: Your sleep is stable, but your mood is dipping.</span>
-                </div>
-            </section>
-
-            <!-- AI Companion View -->
-            <section id="view-ai" class="view">
-                <div class="chat-header">
-                    <h2 class="view-title">AI Companion</h2>
-                    <div id="sentiment-pill" class="sentiment-pill hidden">Calm</div>
-                </div>
-                <div class="chat-history" id="chat-history">
-                    <div class="message ai-message glass-panel">
-                        Hi Alex, I'm your Emotion-Aware Health Coach. How are you feeling today?
-                    </div>
-                </div>
-                
-                <div class="chat-input-area glass-panel">
-                    <input type="text" id="chat-input" placeholder="Type a message...">
-                    <button id="btn-voice-note" class="icon-button"><i class="ph ph-microphone"></i></button>
-                    <button id="btn-send-message" class="icon-button primary"><i class="ph ph-paper-plane-right"></i></button>
-                </div>
-            </section>
-
-            <!-- Settings View -->
-            <section id="view-settings" class="view">
-                <h2 class="view-title">Settings</h2>
-                <div class="settings-list glass-panel">
-                    <div class="setting-item" style="padding: 16px; display: flex; justify-content: space-between;">
-                        <span>Wearable Sync</span>
-                        <div style="width:40px; height:20px; background:#2ecc71; border-radius:10px;"></div>
-                    </div>
-                    <div class="setting-item" style="padding: 16px; display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.3);">
-                        <span>Notifications</span>
-                        <div style="width:40px; height:20px; background:#2ecc71; border-radius:10px;"></div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <!-- Bottom Navigation -->
-        <nav class="bottom-nav glass-panel">
-            <button class="nav-item active" data-target="view-home">
-                <i class="ph ph-house"></i>
-                <span>Home</span>
-            </button>
-            <button class="nav-item" data-target="view-insights">
-                <i class="ph ph-chart-line-up"></i>
-                <span>Insights</span>
-            </button>
-            <button class="nav-item" data-target="view-ai">
-                <i class="ph ph-sparkle"></i>
-                <span>Companion</span>
-            </button>
-            <button class="nav-item" data-target="view-settings">
-                <i class="ph ph-gear"></i>
-                <span>Settings</span>
-            </button>
-        </nav>
-    </div>
-
-    <!-- Daily Check-in Drawer -->
-    <div id="checkin-overlay" class="drawer-overlay"></div>
-    <div id="checkin-drawer" class="bottom-drawer glass-panel">
-        <div class="drawer-handle"></div>
-        <h2 style="text-align: center;">Daily Check-in</h2>
+    <!-- Interactive Timeline Section -->
+    <section class="timeline-section">
+      <h2>The Evolution of Blood Donation Tech</h2>
+      <p class="timeline-subtitle">Click the timeline landmarks to explore how connectivity and telemetry revolutionized blood donor matching and logistics over the years.</p>
+      
+      <div class="timeline-container">
+        <div class="timeline-line"></div>
+        <div id="timelineProgress" class="timeline-progress"></div>
         
-        <div class="mood-section">
-            <label style="font-weight: 600;">How are you feeling?</label>
-            <div class="mood-slider-container">
-                <span class="mood-label left">Exhausted</span>
-                <input type="range" id="mood-slider" min="1" max="10" value="5" class="custom-slider">
-                <span class="mood-label right">Radiant</span>
+        <div class="timeline-item active" onclick="activateTimelineStep(this, 1)">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2018</div>
+            <h3>Relational Database Silos</h3>
+            <p>Medical networks used localized relational systems. Coordinating a simple blood bags transfer between banks required multiple faxes and manual inventory reconciliations.</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item" onclick="activateTimelineStep(this, 2)">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2020</div>
+            <h3>Web Portals & Manual Registration</h3>
+            <p>Hospitals began adopting public-facing request pages. However, registry enrollment was manual, and matching required calling cataloged lists of donors sequentially.</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item" onclick="activateTimelineStep(this, 3)">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2023</div>
+            <h3>Mobile Notification Frameworks</h3>
+            <p>Emergency SMS channels enabled faster donor outreach, but systems remained disconnected from direct blood bank storage data and physical bag health logs.</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item" onclick="activateTimelineStep(this, 4)">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2026</div>
+            <h3>The Connected Lifeline</h3>
+            <p>A smart cloud-backed IoT and notification ecosystem linking telemetry sensors, automated QR workflows, real-time inventories, and intelligent geospatial pairing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagnostic Matrix Grid -->
+    <section class="diagnostic-section">
+      <h2>System Diagnostic Comparison Matrix</h2>
+      <p class="diagnostic-subtitle">Evaluating performance benchmarks across traditional healthcare infrastructure and our automated smart network.</p>
+      
+      <div class="diagnostic-table-wrapper">
+        <table class="diagnostic-table">
+          <thead>
+            <tr>
+              <th>Feature Parameter</th>
+              <th>Traditional Systems (Legacy)</th>
+              <th>The Connected Lifeline (Ours)</th>
+              <th>Efficiency Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="diag-feature">Request Matching Latency</td>
+              <td class="diag-old">4 - 24 Hours (Manual listing searches)</td>
+              <td class="diag-new">Instant (Less than 2 seconds)</td>
+              <td><span style="color: var(--status-green); font-weight: 600;"><i class="fa-solid fa-caret-up"></i> 99.8% Faster</span></td>
+            </tr>
+            <tr>
+              <td class="diag-feature">Inventory Count Reliability</td>
+              <td class="diag-old">Batch updates (End-of-day logging)</td>
+              <td class="diag-new">Real-Time (Dynamic IoT state sync)</td>
+              <td><span style="color: var(--status-green); font-weight: 600;"><i class="fa-solid fa-circle-check"></i> Error-Free</span></td>
+            </tr>
+            <tr>
+              <td class="diag-feature">Quality Assurance Telemetry</td>
+              <td class="diag-old">Visual checks during dispatch</td>
+              <td class="diag-new">Continuous temperature logging</td>
+              <td><span style="color: var(--status-green); font-weight: 600;"><i class="fa-solid fa-shield-halved"></i> Active Security</span></td>
+            </tr>
+            <tr>
+              <td class="diag-feature">Donor Alerts Strategy</td>
+              <td class="diag-old">Static phone lists, cold-calling</td>
+              <td class="diag-new">Geospatial targeted auto-broadcast</td>
+              <td><span style="color: var(--status-green); font-weight: 600;"><i class="fa-solid fa-caret-up"></i> 300% Higher RSVP</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 2: SECURE ACCESS GATE (AUTHENTICATION) -->
+  <div id="authPage" class="page-container">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2>Secure Access Gate</h2>
+          <p id="authSubtitle">Sign in to access your Connected Lifeline dashboard.</p>
+        </div>
+        
+        <div class="auth-tabs">
+          <div class="auth-tab active" id="tab-donor" onclick="switchAuthTab('donor')">User / Donor</div>
+          <div class="auth-tab" id="tab-hospital" onclick="switchAuthTab('hospital')">Hospital Admin</div>
+          <div class="auth-tab" id="tab-blood_bank" onclick="switchAuthTab('blood_bank')">Blood Bank Registrar</div>
+        </div>
+
+        <!-- Mode Toggle: Sign In vs Sign Up -->
+        <div style="display: flex; background: var(--bg-light); border-radius: var(--border-radius-sm); padding: 0.25rem; margin-bottom: 1.5rem; border: 1px solid rgba(226, 232, 240, 0.8);">
+          <div class="auth-tab-mode" id="mode-signin" onclick="setAuthMode('signin')" style="flex: 1; text-align: center; padding: 0.5rem; border-radius: var(--border-radius-sm); font-size: 0.8rem; font-weight: 700; cursor: pointer; color: var(--primary-crimson); background: var(--bg-white); box-shadow: var(--shadow-sm); transition: var(--transition-fast);">Sign In</div>
+          <div class="auth-tab-mode" id="mode-signup" onclick="setAuthMode('signup')" style="flex: 1; text-align: center; padding: 0.5rem; border-radius: var(--border-radius-sm); font-size: 0.8rem; font-weight: 700; cursor: pointer; color: var(--text-muted); transition: var(--transition-fast);">Sign Up</div>
+        </div>
+
+        <!-- Feedback Messages -->
+        <div id="authError" style="color: var(--status-red); background: var(--status-red-glow); padding: 0.75rem; border-radius: var(--border-radius-sm); font-size: 0.85rem; margin-bottom: 1.25rem; display: none; font-weight: 600; border: 1px solid rgba(239, 68, 68, 0.15);"></div>
+        <div id="authSuccess" style="color: var(--status-green); background: var(--status-green-glow); padding: 0.75rem; border-radius: var(--border-radius-sm); font-size: 0.85rem; margin-bottom: 1.25rem; display: none; font-weight: 600; border: 1px solid rgba(16, 185, 129, 0.15);"></div>
+
+        <form id="authForm" onsubmit="handleAuthSubmit(event)">
+          <div class="auth-form-group" id="emailInputGroup">
+            <label for="authEmail">Email Address</label>
+            <input type="email" id="authEmail" required value="jane.doe@example.com">
+          </div>
+          
+          <div class="auth-form-group" id="passwordInputGroup">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" required value="password123">
+          </div>
+
+          <div class="auth-form-group" id="extraFieldsContainer" style="display: none;">
+            <!-- Dynamic fields depending on active role & signup mode -->
+          </div>
+
+          <button type="submit" id="authSubmitBtn" class="auth-submit-btn">Authorize & Authenticate</button>
+        </form>
+
+        <div class="security-callouts">
+          <div class="security-tag"><i class="fa-solid fa-shield-halved"></i> Bcrypt Hashed Credentials</div>
+          <div class="security-tag"><i class="fa-solid fa-key"></i> Cryptographic JWT Token Handshake</div>
+          <div class="security-tag"><i class="fa-solid fa-lock"></i> Strict TLS / HTTPS Routing Gates</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: DASHBOARD WORKSPACE -->
+  <div id="dashboardPage" class="page-container">
+    <div class="dashboard-grid">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="sidebar-menu">
+          <div class="sidebar-title">Dashboard Operations</div>
+          <div class="sidebar-item active" id="side-main" onclick="switchSidebarView('main')">
+            <i class="fa-solid fa-chart-line"></i> <span>Overview Summary</span>
+          </div>
+          
+          <!-- Shared and Dynamic tabs -->
+          <div class="sidebar-item" id="side-inventory" onclick="switchSidebarView('inventory')">
+            <i class="fa-solid fa-boxes-stacked"></i> <span>Live Stock Tracker</span>
+          </div>
+          
+          <div class="sidebar-item" id="side-matching" onclick="switchSidebarView('matching')">
+            <i class="fa-solid fa-microchip"></i> <span>Smart Matching Engine</span>
+          </div>
+          
+          <div class="sidebar-item" id="side-iot" onclick="switchSidebarView('iot')">
+            <i class="fa-solid fa-microchip"></i> <span>IoT Bag Registration</span>
+          </div>
+          
+          <div class="sidebar-item" id="side-map" onclick="switchSidebarView('map')">
+            <i class="fa-solid fa-map-location-dot"></i> <span>Geospatial Map Tracker</span>
+          </div>
+        </div>
+
+        <div class="sidebar-profile">
+          <div class="profile-avatar" id="avatarLetter">J</div>
+          <div class="profile-info">
+            <h4 id="profileName">Jane Doe</h4>
+            <p id="profileRole">Donor Profile</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Dashboard Central Content -->
+      <main class="dashboard-content">
+        <!-- Overview summary container -->
+        <div id="dbView-main" class="db-view-panel active">
+          <div class="dashboard-header">
+            <div>
+              <h2 style="font-size: 1.85rem;" id="dbTitle">Welcome Back, Jane!</h2>
+              <p style="color: var(--text-muted);" id="dbSubtitle">Manage your eligibility, check inventory statuses, or issue request logs.</p>
             </div>
-            <div class="current-mood-text" id="mood-text">Okay</div>
-        </div>
-
-        <div class="hidden-data">
-            <p>Syncing wearable data...</p>
-            <p>Sleep: <span id="sync-sleep">7.5</span> hrs | HR: <span id="sync-hr">68</span> bpm</p>
-        </div>
-
-        <button id="btn-save-checkin" class="glass-button primary-btn w-full mt-4">Save Entry</button>
-    </div>
-
-    <!-- Early Warning System Overlay -->
-    <div id="care-overlay" class="care-overlay hidden">
-        <div class="care-content">
-            <h1 class="care-title">You've been through a lot this week. Let's take a beat.</h1>
-            <div class="care-actions">
-                <button id="btn-breathe" class="glass-button care-btn">
-                    <i class="ph ph-wind"></i> Start Breathing Exercise
-                </button>
-                <button id="btn-soundscape" class="glass-button care-btn">
-                    <i class="ph ph-headphones"></i> Listen to Calming Soundscape
-                </button>
-                <button id="btn-helpline" class="glass-button care-btn">
-                    <i class="ph ph-phone"></i> Talk to a Human
-                </button>
+            
+            <div id="dbHeaderBtnContainer">
+              <!-- Contextual action button will load here (e.g. Raise Emergency Request or Sign Up to Donate) -->
             </div>
+          </div>
+
+          <!-- Dynamic Statistics Row -->
+          <div class="dashboard-summary-cards" id="summaryCardsGrid">
+            <!-- Loaded dynamically by app.js -->
+          </div>
+
+          <!-- Active Stakeholder Dashboard Main Panel -->
+          <div id="roleDashboardContainer">
+            <!-- Loaded dynamically by app.js based on role state -->
+          </div>
         </div>
-        <!-- Expanding circle animation for breathing -->
-        <div id="breathe-circle" class="breathe-circle hidden"></div>
-        <!-- Audio for soundscape -->
-        <audio id="audio-rain" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_0625c1539c.mp3?filename=soft-rain-ambient-111154.mp3" loop></audio>
-    </div>
 
-    <!-- Helplines Modal -->
-    <div id="helplines-modal" class="modal glass-panel hidden">
-        <h2>Mental Health Support</h2>
-        <ul>
-            <li><strong>Emergency:</strong> 911</li>
-            <li><strong>Crisis Text Line:</strong> Text HOME to 741741</li>
-            <li><strong>National Suicide Prevention:</strong> 988</li>
-        </ul>
-        <button id="btn-close-helplines" class="glass-button w-full mt-4" style="color: #333; background: rgba(255,255,255,0.8);">Close</button>
-    </div>
+        <!-- Dashboard View: Live Stock Grid -->
+        <div id="dbView-inventory" class="db-view-panel">
+          <div class="inventory-container">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(226,232,240,1); padding-bottom: 1rem;">
+              <div>
+                <h2>Live Inventory Monitor</h2>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Centralized database update registry representing aggregate storage bags across matched networks.</p>
+              </div>
+              <span class="security-tag" style="background: var(--status-green-glow); color: var(--status-green);"><i class="fa-solid fa-circle-nodes"></i> Synchronized</span>
+            </div>
+            
+            <div class="inventory-grid" id="inventoryGridContainer">
+              <!-- Blood grid cards populated by JS -->
+            </div>
 
-    <script src="app.js"></script>
+            <!-- Developer direct stock injector tools -->
+            <div class="inventory-control-panel">
+              <h4 style="font-size: 1rem;"><i class="fa-solid fa-pen-to-square"></i> Live Simulation Updates:</h4>
+              <select id="invBloodType" style="padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(203,213,225,1); font-family: inherit;">
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+              <input type="number" id="invUnitsQty" value="5" min="1" max="100" style="width: 70px; padding: 0.5rem; border-radius: 4px; border: 1px solid rgba(203,213,225,1); font-family: inherit;">
+              
+              <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="modifyStock('add')">Add Units</button>
+              <button class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: var(--navy-light);" onclick="modifyStock('subtract')">Disburse Units</button>
+            </div>
+          </div>
+
+          <!-- Future Expansion Coming Soon Cards -->
+          <div style="margin-top: 2rem;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 1rem;">Inventory Expansion Modules</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+              <div class="coming-soon-card">
+                <span class="coming-soon-badge">AI Predictive</span>
+                <h4>AI-Driven Demand Forecasting</h4>
+                <p>Predicting regional O- and A+ blood bag deficits 14 days in advance using localized clinical admission datasets.</p>
+              </div>
+              <div class="coming-soon-card">
+                <span class="coming-soon-badge">Blockchain</span>
+                <h4>Immutable Ledgers Tracking</h4>
+                <p>Securing donor anonymity while providing full supply-chain transparency from vein to hospital bedside.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard View: Smart Matching Engine -->
+        <div id="dbView-matching" class="db-view-panel">
+          <div class="matching-engine-card">
+            <div class="engine-header">
+              <div class="engine-title">
+                <div class="engine-status-glow" id="engineStatusGlow"></div>
+                <h3 style="color: white; font-size: 1.35rem;">Smart Compatibilities & Proximity Matcher</h3>
+              </div>
+              <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--secondary-teal); font-weight: 700; letter-spacing: 1px;">Algorithm Active</span>
+            </div>
+
+            <div class="engine-body">
+              <div class="engine-progress-container">
+                <p style="color: #94A3B8; font-size: 0.9rem;">
+                  Evaluating live hospital ticket severity, checking compatibility lists, and sorting qualified donors based on eligibility status and location coordinates.
+                </p>
+                <div style="background: rgba(255,255,255,0.05); padding: 1.25rem; border-radius: var(--border-radius-md); border: 1px solid rgba(255,255,255,0.08);">
+                  <h4 style="color: var(--secondary-teal); font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-calculator"></i> Real-time Weights Applied:</h4>
+                  <ul style="color: #94A3B8; font-size: 0.8rem; list-style: none; display: flex; flex-direction: column; gap: 0.25rem;">
+                    <li>• Blood Compatibility: <strong>Mandatory (Match Index = 1.0)</strong></li>
+                    <li>• Radial Distance: <strong>W = 0.60 (Proximity score)</strong></li>
+                    <li>• Donation Recovery Status: <strong>W = 0.40 (Countdowns verification)</strong></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Scanning Visual Box -->
+              <div class="engine-radar-scanning">
+                <div class="radar-sweep"></div>
+                <div class="radar-circle radar-circle-1"></div>
+                <div class="radar-circle radar-circle-2"></div>
+                <div class="radar-circle radar-circle-3"></div>
+                <!-- Interactive Map pins simulated inside radar -->
+                <div class="radar-node" style="top: 30%; left: 40%;"></div>
+                <div class="radar-node" style="top: 70%; left: 75%;"></div>
+                <div class="radar-node" style="top: 45%; left: 20%; background-color: var(--secondary-teal);"></div>
+                <div style="position: relative; z-index: 5; text-align: center; margin-top: 110px;">
+                  <span style="font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;" id="radarStatusText">STANDBY</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Real-time algorithm processing table listing matched donors -->
+            <div style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;">
+              <h4 style="color: white; margin-bottom: 1rem;"><i class="fa-solid fa-list-check"></i> Matching Process Queues:</h4>
+              <div class="engine-matches-list" id="engineMatchesListContainer">
+                <div style="color: var(--text-muted); text-align: center; padding: 2rem 0;">No active matching queries. Raise a Hospital Emergency request to execute the matching algorithm.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard View: IoT Telemetry & Log Tracker -->
+        <div id="dbView-iot" class="db-view-panel">
+          <div class="simulator-layout">
+            <!-- Simulated Input Column -->
+            <div class="simulator-form-card">
+              <div style="border-bottom: 1px solid rgba(226,232,240,1); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+                <h2 style="font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-computer"></i> Telemetry & Hardware Node</h2>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Simulate real-time sensor streams dispatched from physical blood cooler storage cases using an ESP8266 and PLX-DAQ tool logs.</p>
+              </div>
+
+              <form id="iotSimForm" onsubmit="handleIotSimSubmit(event)">
+                <div class="simulator-hardware-inputs">
+                  <div class="auth-form-group">
+                    <label for="iotSerial">Hardware Barcode Serial</label>
+                    <input type="text" id="iotSerial" value="BAG-2026-99A" required>
+                  </div>
+                  <div class="auth-form-group">
+                    <label for="iotTemp">Temperature (°C)</label>
+                    <input type="number" id="iotTemp" value="4.2" step="0.1" min="-10" max="30" required>
+                  </div>
+                  <div class="auth-form-group">
+                    <label for="iotBloodType">Detected Blood Type</label>
+                    <select id="iotBloodType" required>
+                      <option value="A+">A+</option>
+                      <option value="A-">A-</option>
+                      <option value="B+">B+</option>
+                      <option value="B-">B-</option>
+                      <option value="AB+">AB+</option>
+                      <option value="AB-">AB-</option>
+                      <option value="O+">O+</option>
+                      <option value="O-">O-</option>
+                    </select>
+                  </div>
+                  <div class="auth-form-group">
+                    <label for="iotModule">Simulated Controller</label>
+                    <select id="iotModule">
+                      <option value="ESP8266-DHT11">ESP8266 + DHT11 Temp Sensor</option>
+                      <option value="ArduinoUno-PLXDAQ">Arduino Uno + PLX-DAQ Logger</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                  <button type="submit" class="btn-primary" style="flex: 1;"><i class="fa-solid fa-satellite-dish"></i> Emit & Register Bag</button>
+                  <button type="button" class="btn-outline" onclick="randomizeIotData()"><i class="fa-solid fa-arrows-rotate"></i> Randomize Reading</button>
+                </div>
+              </form>
+
+              <!-- Blynk Integration Console Output -->
+              <h4 style="margin-top: 2rem; font-size: 0.95rem; color: var(--navy-light); display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-square-rss"></i> Blynk App Mobile Push Simulation Logs:</h4>
+              <div class="blynk-alerts-panel" id="blynkAlertsConsole">
+                [SYSTEM READY] Monitoring ESP8266 Blynk Auth Token: BLNK_2026_LIFELINE...
+                [SYSTEM READY] Listening for hardware registers...
+              </div>
+            </div>
+
+            <!-- Dynamic QR Generation Column -->
+            <div class="qr-code-viewer">
+              <h3>Automated Bag Registration</h3>
+              <p style="color: #94A3B8; font-size: 0.8rem; margin: 0.5rem 0 1.5rem 0;">A secure QR stamp is generated using SHA-256 data hashes representing serial, temperature, and blood type values.</p>
+              
+              <!-- QR Image/Canvas SVG Container -->
+              <div class="qr-placeholder" id="qrCanvasContainer">
+                <!-- SVG QR Code drawn by app.js -->
+                <i class="fa-solid fa-qrcode" style="font-size: 8rem; color: var(--navy-light);"></i>
+              </div>
+              
+              <div style="font-size: 0.9rem; font-weight: 700; color: white;">RFID Bag Identity Stamp</div>
+              <div class="qr-serial" id="qrSerialLabel">STANDBY</div>
+              
+              <div style="margin-top: 1.5rem; font-size: 0.75rem; color: #94A3B8; text-align: center;">
+                Scanning this QR verifies the cooling log index and links bag details directly to the live centralized database.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard View: Map Tracking -->
+        <div id="dbView-map" class="db-view-panel">
+          <div class="inventory-container" style="padding: 2rem;">
+            <div style="border-bottom: 1px solid rgba(226,232,240,1); padding-bottom: 1rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h2>Geospatial Lifeline Map</h2>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Locating active regional donor hubs relative to current medical facility coordinates.</p>
+              </div>
+              <span class="security-tag" style="background: rgba(13,148,136,0.1); color: var(--secondary-teal);"><i class="fa-solid fa-location-crosshairs"></i> GPS Live Feed</span>
+            </div>
+
+            <!-- Interactive Map Graphic Mock -->
+            <div class="mock-map-view" id="mapViewContainer">
+              <div class="map-grid-overlay"></div>
+              <!-- Map items loaded by JS -->
+            </div>
+            
+            <div style="margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; font-size: 0.85rem;">
+              <div style="background: var(--bg-light); padding: 1rem; border-radius: var(--border-radius-sm); border: 1px solid rgba(226,232,240,1);">
+                <h4 style="margin-bottom: 0.5rem; color: var(--navy-light);"><i class="fa-solid fa-legend"></i> Legend</h4>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fa-solid fa-hospital" style="color: var(--primary-crimson);"></i> <span>Hospitals (Active Requests)</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fa-solid fa-house-medical" style="color: var(--navy-light);"></i> <span>Blood Banks</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fa-solid fa-user-large" style="color: var(--secondary-teal);"></i> <span>Eligible Donors</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="coming-soon-card" style="margin: 0; padding: 1rem;">
+                <span class="coming-soon-badge">Coming Soon</span>
+                <h4 style="margin-bottom: 0.25rem;"><i class="fa-solid fa-route"></i> Live GPS Donor Routing</h4>
+                <p style="font-size: 0.75rem; line-height: 1.4;">Connecting donors directly with real-time transit itineraries and dispatch tracking tags to minimize donor turnaround.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="footer-sdg-container">
+    <div class="sdg-grid">
+      <!-- SDG 3 -->
+      <div class="sdg-card sdg-3">
+        <div class="sdg-number">03</div>
+        <h3>SDG 3: Good Health & Well-being</h3>
+        <p>Digitizing supply lines to prevent blood deficits and optimize matching latency during critical, life-threatening scenarios.</p>
+      </div>
+      <!-- SDG 9 -->
+      <div class="sdg-card sdg-9">
+        <div class="sdg-number">09</div>
+        <h3>SDG 9: Industry, Innovation & Infrastructure</h3>
+        <p>Combining IoT telemetry and automated registries to modernize essential emergency logistics frameworks.</p>
+      </div>
+      <!-- SDG 10 -->
+      <div class="sdg-card sdg-10">
+        <div class="sdg-number">10</div>
+        <h3>SDG 10: Reduced Inequalities</h3>
+        <p>Democratizing regional blood matching services, ensuring rural communities secure identical response priority as major medical centers.</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div>
+        &copy; 2026 The Connected Lifeline Project. All rights reserved.
+      </div>
+      <div style="display: flex; gap: 1.5rem;">
+        <span style="cursor: pointer;" onclick="navigateTo('landingPage')">System Overview</span>
+        <span>•</span>
+        <span style="cursor: pointer;" onclick="navigateTo('authPage')">Developer Access Portal</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Include App Javascript -->
+  <script src="app.js"></script>
 </body>
 </html>

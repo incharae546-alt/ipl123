@@ -1,0 +1,17 @@
+# Logs
+mail-inbox.log
+*.log
+
+# Dependencies
+node_modules/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Environment Variables
+.env
+
+# OS Files
+.DS_Store
+Thumbs.db

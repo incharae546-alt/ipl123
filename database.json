@@ -1,0 +1,233 @@
+{
+  "users": [
+    {
+      "email": "jane.doe@example.com",
+      "password": "$2b$12$iOlSPRmmNucVNFow1sRfP.BauR2dTRZ6In2Muawwa6wQIwt9JwK9y",
+      "role": "donor",
+      "name": "Jane Doe"
+    },
+    {
+      "email": "r.chen@example.com",
+      "password": "$2b$12$GdlOza51yjZDJbEyRE/oFOP87QUQDmw6.ibvCAwIJ2URYQKUORC6S",
+      "role": "donor",
+      "name": "Robert Chen"
+    },
+    {
+      "email": "s.jenkins@example.com",
+      "password": "$2b$12$ylCewplcbNyhBZmYQxitj.8Nu5fRyPrk55B6iX3ccE7F9yH8h9z86",
+      "role": "donor",
+      "name": "Sarah Jenkins"
+    },
+    {
+      "email": "admin@citygeneral.org",
+      "password": "$2b$12$JgEq5HbGCp1t/SiedymYEuCt8TQiYHkcQws5vbcDF42mbZ4jyxnsm",
+      "role": "hospital",
+      "name": "City General Hospital"
+    },
+    {
+      "email": "info@northside.med",
+      "password": "$2b$12$FHCdGo8PiroEiwMDmVS6wOuJ2e114UK7xAEKm0GyCKeRqhVgIFC3C",
+      "role": "hospital",
+      "name": "Northside Medical Center"
+    },
+    {
+      "email": "registrar@redcross.org",
+      "password": "$2b$12$8JAsWkHdYfNBDL5pIu1XG.0Dxcpj.hsYWJn8jEJ4Jr3XRjJoC.yUa",
+      "role": "blood_bank",
+      "name": "Red Cross Registrar"
+    },
+    {
+      "email": "incharae546@gmail.com",
+      "password": "$2b$12$6.HjQgGXEtORhS7IEmGjl.5Y6NKuu6EuyOX5CnbBt.1v6DQW8CXMC",
+      "role": "donor",
+      "name": "inchara"
+    }
+  ],
+  "inventory": {
+    "A+": {
+      "units": 124,
+      "status": "available"
+    },
+    "A-": {
+      "units": 14,
+      "status": "low"
+    },
+    "B+": {
+      "units": 85,
+      "status": "available"
+    },
+    "B-": {
+      "units": 8,
+      "status": "low"
+    },
+    "AB+": {
+      "units": 45,
+      "status": "available"
+    },
+    "AB-": {
+      "units": 3,
+      "status": "critical"
+    },
+    "O+": {
+      "units": 152,
+      "status": "available"
+    },
+    "O-": {
+      "units": 4,
+      "status": "critical"
+    }
+  },
+  "donors": [
+    {
+      "id": 101,
+      "name": "Jane Doe",
+      "bloodType": "O-",
+      "lat": 40.7306,
+      "lng": -73.9352,
+      "lastDonation": "2026-04-10",
+      "status": "eligible",
+      "email": "jane.doe@example.com",
+      "phone": "+1 (555) 019-2834"
+    },
+    {
+      "id": 102,
+      "name": "Robert Chen",
+      "bloodType": "A+",
+      "lat": 40.7128,
+      "lng": -74.006,
+      "lastDonation": "2026-05-15",
+      "status": "suspended",
+      "email": "r.chen@example.com",
+      "phone": "+1 (555) 014-9921"
+    },
+    {
+      "id": 103,
+      "name": "Sarah Jenkins",
+      "bloodType": "O-",
+      "lat": 40.7589,
+      "lng": -73.9851,
+      "lastDonation": "2026-03-01",
+      "status": "eligible",
+      "email": "s.jenkins@example.com",
+      "phone": "+1 (555) 017-8822"
+    },
+    {
+      "id": 104,
+      "name": "Michael Vance",
+      "bloodType": "AB-",
+      "lat": 40.7829,
+      "lng": -73.9654,
+      "lastDonation": "2026-02-14",
+      "status": "eligible",
+      "email": "mvance@example.com",
+      "phone": "+1 (555) 012-3456"
+    },
+    {
+      "id": 105,
+      "name": "Emily Taylor",
+      "bloodType": "B-",
+      "lat": 40.7061,
+      "lng": -73.9969,
+      "lastDonation": "2026-04-20",
+      "status": "eligible",
+      "email": "emily.t@example.com",
+      "phone": "+1 (555) 015-7733"
+    },
+    {
+      "id": 106,
+      "name": "David Miller",
+      "bloodType": "O+",
+      "lat": 40.7484,
+      "lng": -73.9857,
+      "lastDonation": "2026-03-10",
+      "status": "eligible",
+      "email": "dmiller@example.com",
+      "phone": "+1 (555) 018-4499"
+    },
+    {
+      "id": 107,
+      "name": "inchara",
+      "bloodType": "A+",
+      "lat": 40.75158039215687,
+      "lng": -73.98127843137254,
+      "lastDonation": "2026-05-31",
+      "status": "eligible",
+      "email": "incharae546@gmail.com",
+      "phone": "+1 (555) 011-ad8a"
+    }
+  ],
+  "hospitals": [
+    {
+      "id": 201,
+      "name": "City General Hospital",
+      "lat": 40.7418,
+      "lng": -73.9893,
+      "contact": "Emergency Desk Room 3",
+      "email": "admin@citygeneral.org"
+    },
+    {
+      "id": 202,
+      "name": "Northside Medical Center",
+      "lat": 40.785,
+      "lng": -73.968,
+      "contact": "Blood Transfusion Ward",
+      "email": "info@northside.med"
+    }
+  ],
+  "bloodBanks": [
+    {
+      "id": 301,
+      "name": "Red Cross Center",
+      "lat": 40.725,
+      "lng": -73.998,
+      "contact": "Registrar Main Office",
+      "email": "registrar@redcross.org"
+    },
+    {
+      "id": 302,
+      "name": "Mercy Blood Bank",
+      "lat": 40.76,
+      "lng": -73.975,
+      "contact": "Laboratory B-Level",
+      "email": "mercy@example.com"
+    }
+  ],
+  "requests": [
+    {
+      "id": 501,
+      "hospital": "City General Hospital",
+      "bloodType": "O-",
+      "units": 4,
+      "severity": "critical",
+      "status": "fulfilled",
+      "time": "05/28/2026 04:30 AM"
+    },
+    {
+      "id": 502,
+      "hospital": "Northside Medical Center",
+      "bloodType": "AB-",
+      "units": 2,
+      "severity": "high",
+      "status": "pending",
+      "time": "05/28/2026 06:12 AM"
+    }
+  ],
+  "iotLogs": [
+    {
+      "id": 801,
+      "serial": "BAG-A109-26",
+      "bloodType": "A+",
+      "temp": 4.1,
+      "controller": "ESP8266-DHT11",
+      "timestamp": "05/28/2026 05:42:10 AM"
+    },
+    {
+      "id": 802,
+      "serial": "BAG-O005-26",
+      "bloodType": "O-",
+      "temp": 3.9,
+      "controller": "ArduinoUno-PLXDAQ",
+      "timestamp": "05/28/2026 07:15:33 AM"
+    }
+  ]
+}
